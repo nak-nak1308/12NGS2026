@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>លិខិតអញ្ជើញ - ពិធីរំលឹកគុណគ្រូ</title>
+    <!-- Elegant Khmer Fonts & Clean UI Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600&family=Moul&family=Siemreap&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f7f5f0;
+            --card-bg: #ffffff;
+            --primary-text: #1b2a4a; /* Deep respectful blue */
+            --muted-text: #5c6b73;
+            --accent: #b8860b; /* Elegant gold accent */
+            --border-color: #e2dcd0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            font-family: 'Siemreap', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .invitation-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 580px;
+            padding: 4rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(27, 42, 74, 0.05);
+            border: 2px solid var(--border-color);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Classical Khmer border inner frame */
+        .invitation-card::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            border: 1px solid rgba(184, 134, 11, 0.3);
+            pointer-events: none;
+            border-radius: 4px;
+        }
+
+        .guest-greeting {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .divider {
+            width: 80px;
+            height: 1px;
+            background-color: var(--accent);
+            margin: 0 auto 1.5rem auto;
+            opacity: 0.7;
+        }
+
+        h1 {
+            font-family: 'Moul', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+            color: var(--primary-text);
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--muted-text);
+            margin-bottom: 2rem;
+        }
+
+        .description {
+            font-size: 0.95rem;
+            line-height: 2;
+            color: var(--muted-text);
+            margin-bottom: 2.5rem;
+            padding: 0 10px;
+        }
+
+        /* Countdown Grid */
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .time-segment {
+            min-width: 75px;
+            background: rgba(247, 245, 240, 0.6);
+            padding: 8px 4px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .time-val {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: block;
+            color: var(--primary-text);
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: var(--muted-text);
+        }
+
+        /* Event Logistics */
+        .logistics {
+            margin-bottom: 3rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 0;
+            background: linear-gradient(to bottom, #ffffff, #fcfbfa);
+        }
+
+        .logistic-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .logistic-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .logistic-label {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .logistic-value {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+
+        .logistic-subvalue {
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            margin-top: 4px;
+        }
+
+        /* RSVP Action Button Container */
+        .action-container {
+            max-width: 440px;
+            margin: 0 auto 3.5rem auto;
+        }
+
+        .rsvp-btn {
+            font-family: 'Kantumruy Pro', sans-serif;
+            background-color: var(--primary-text);
+            color: #ffffff;
+            border: none;
+            width: 100%;
+            padding: 16px 0;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(27, 42, 74, 0.2);
+        }
+
+        .rsvp-btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .rsvp-btn:disabled {
+            background-color: var(--muted-text);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Bottom Agenda Timeline */
+        .agenda-wrapper {
+            border-top: 1px dashed var(--border-color);
+            padding-top: 2.5rem;
+            text-align: left;
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .agenda-header {
+            font-family: 'Moul', serif;
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-text);
+        }
+
+        .agenda-section-title {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-text);
+            background-color: #f0eae1;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin: 1.5rem 0 1rem 0;
+            display: inline-block;
+        }
+
+        .agenda-timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .agenda-timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            bottom: 5px;
+            width: 1px;
+            background-color: var(--border-color);
+        }
+
+        .agenda-node {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .agenda-node:last-child {
+            margin-bottom: 0;
+        }
+
+        .agenda-node::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 6px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        .agenda-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 2px;
+        }
+
+        .agenda-time {
+            font-family: 'Kantumruy Pro', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .agenda-pic {
+            font-size: 0.75rem;
+            background-color: rgba(27, 42, 74, 0.06);
+            color: var(--primary-text);
+            padding: 1px 6px;
+            border-radius: 3px;
+        }
+
+        .agenda-detail {
+            font-family: 'Siemreap', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-text);
+            line-height: 1.4;
+        }
+
+        @media(max-width: 480px) {
+            .invitation-card {
+                padding: 3rem 1.5rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        <!-- Dynamic Greeting Headline -->
+        <div class="guest-greeting" id="personalized-name">សូមគោរពអញ្ជើញ លោកគ្រូ អ្នកគ្រូ,</div>
+        <div class="divider"></div>
+        
+        <div class="tagline">លិខិតគោរពអញ្ជើញ</div>
+        <h1>ពិធីរំលឹកគុណគ្រូ</h1>
+        
+        <p class="description">
+            ដើម្បីបង្ហាញនូវកតញ្ញូតាធម៌ និងដឹងគុណយ៉ាងជ្រាលជ្រៅចំពោះការលះបង់ដ៏ខ្ពង់ខ្ពស់របស់លោកគ្រូអ្នកគ្រូ យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញលោកគ្រូ អ្នកគ្រូ ចូលរួមក្នុងកម្មវិធីជួបជុំរំលឹកគុណគ្រូ ស្របតាមកាលវិភាគលម្អិតខាងក្រោម។
+        </p>
+
+        <!-- Countdown Module targeting July 20, 2026 08:00 AM -->
+        <div class="countdown-container" id="countdown-box">
+            <div class="time-segment">
+                <span class="time-val" id="d-val">00</span>
+                <span class="time-label">ថ្ងៃ</span>
+            </div>
+            <div class="time-segment">
+                <span class="time-val" id="h-val">00</span>
+                <span class="time-label">ម៉ោង</span>
+            </div>
+            <div class="time-segment">
+                <span class="time-val" id="m-val">00</span>
+                <span class="time-label">នាទី</span>
+            </div>
+            <div class="time-segment">
+                <span class="time-val" id="s-val">00</span>
+                <span class="time-label">វិនាទី</span>
+            </div>
+        </div>
+
+        <!-- Venue & Date Logistics -->
+        <div class="logistics">
+            <div class="logistic-block">
+                <div class="logistic-label">កាលបរិច្ឆេទ / Date & Time</div>
+                <div class="logistic-value">ថ្ងៃចន្ទ ទី២០ ខែកក្កដា ឆ្នាំ២០២៦</div>
+                <div class="logistic-subvalue">ចាប់ផ្តើមពីម៉ោង ៨:០០ ព្រឹកតទៅ</div>
+            </div>
+            <div class="logistic-block" style="margin-top: 2rem;">
+                <div class="logistic-label">ទីតាំង / Venue</div>
+                <div class="logistic-value">សាលប្រជុំធំនៃសាលារៀនជំនាន់ថ្មី វិទ្យាល័យព្រះយុគន្ធរ</div>
+                <div class="logistic-subvalue">រាជធានីភ្នំពេញ</div>
+            </div>
+        </div>
+
+        <!-- Single Interactive RSVP Button Wrapper -->
+        <div class="action-container">
+            <button class="rsvp-btn" id="rsvp-submit-btn" onclick="triggerRSVP()">បញ្ជាក់ការចូលរួម</button>
+        </div>
+
+        <!-- Bottom Agenda Section -->
+        <div class="agenda-wrapper">
+            <h2 class="agenda-header">កម្មវិធីលម្អិត</h2>
+            
+            <div class="agenda-section-title">វគ្គព្រឹក (Morning Session)</div>
+            <div class="agenda-timeline">
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">08:00 AM - 08:15 AM</div>
+                        <div class="agenda-pic">ប្រធាន និងអនុប្រធានថ្នាក់ទី១២</div>
+                    </div>
+                    <div class="agenda-detail">ការជួបជុំគ្នារបស់សិស្សានុសិស្ស និងលោកគ្រូអ្នកគ្រូ</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">08:15 AM - 08:30 AM</div>
+                        <div class="agenda-pic">គណៈគ្រប់គ្រង</div>
+                    </div>
+                    <div class="agenda-detail">ចាប់ផ្តើមកម្មវិធី និងការគោរពទង់ជាតិ</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">08:30 AM - 08:40 AM</div>
+                        <div class="agenda-pic">តំណាងសិស្ស</div>
+                    </div>
+                    <div class="agenda-detail">ចំណាប់អារម្មណ៍របស់សិស្សានុសិស្ស</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">08:40 AM - 09:00 AM</div>
+                        <div class="agenda-pic">សិស្សានុសិស្ស</div>
+                    </div>
+                    <div class="agenda-detail">ការជូនបាច់ផ្កា និងកាដូជូនលោកគ្រូ អ្នកគ្រូ</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">09:00 AM - 09:10 AM</div>
+                        <div class="agenda-pic">លោកគ្រូ អ្នកគ្រូ</div>
+                    </div>
+                    <div class="agenda-detail">ការផ្តល់ជាចំណាប់អារម្មណ៍ និងពាក្យជូនពររបស់លោកគ្រូអ្នកគ្រូ</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">09:10 AM - 09:40 AM</div>
+                        <div class="agenda-pic">លោកគ្រូ អ្នកគ្រូ និងសិស្សានុសិស្ស</div>
+                    </div>
+                    <div class="agenda-detail">ពិធីចងខ្សែដៃចងដៃជូនពរជ័យ</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">09:40 AM - 10:30 AM</div>
+                        <div class="agenda-pic">សិស្សានុសិស្សតាមថ្នាក់</div>
+                    </div>
+                    <div class="agenda-detail">ការបង្ហាញពីសកម្មភាពផ្សេងៗតាមថ្នាក់ចំពោះលោកគ្រូអ្នកគ្រូ</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">10:30 AM - 11:00 AM</div>
+                        <div class="agenda-pic">រួមគ្នា</div>
+                    </div>
+                    <div class="agenda-detail">ថតរូបទុកជាអនុស្សាវរីយ៍ និងបញ្ចប់កម្មវិធីទី១</div>
+                </div>
+                <div class="agenda-node">
+                    <div class="agenda-meta">
+                        <div class="agenda-time">11:00 AM - 01:00 PM</div>
+                        <div class="agenda-pic">-</div>
+                    </div>
+                    <div class="agenda-detail">សម្រាកអាហារថ្ងៃត្រង់</div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invisible window framework to process silent requests safely -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(typeof iframeSubmitted !== 'undefined' && iframeSubmitted) { handleIframeSuccess(); }"></iframe>
+
+    <script>
+        // Global variable tracking the name extracted securely from the URL address
+        let detectedTeacherName = "លោកគ្រូ អ្នកគ្រូ និងសហការី";
+
+        // 1. Dynamic URL Parameter Parser
+        function parseCustomGreeting() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const nameParam = urlParams.get('name');
+            if (nameParam) {
+                detectedTeacherName = decodeURIComponent(nameParam).replace(/_/g, ' ');
+                document.getElementById('personalized-name').innerText = `សូមគោរពអញ្ជើញ លោកគ្រូ/អ្នកគ្រូ ${detectedTeacherName},`;
+            }
+        }
+        parseCustomGreeting();
+
+        // 2. Countdown Clock targeting July 20, 2026 at 08:00 AM
+        const eventTimeline = new Date("2026-07-20T08:00:00").getTime();
+
+        const clockInterval = setInterval(function() {
+            const currentMoment = new Date().getTime();
+            const timeDifference = eventTimeline - currentMoment;
+
+            const d = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((timeDifference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((timeDifference % (1000 * 60)) / 1000);
+
+            document.getElementById("d-val").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("h-val").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("m-val").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("s-val").innerText = s < 10 ? "0" + s : s;
+
+            if (timeDifference < 0) {
+                clearInterval(clockInterval);
+                document.getElementById("countdown-box").innerHTML = "<div style='font-family:\"Kantumruy Pro\", sans-serif; font-size: 1.2rem; color: var(--accent); font-weight:600;'>សូមស្វាគមន៍មកកាន់ កម្មវិធីរំលឹកគុណគ្រូ!</div>";
+            }
+        }, 1000);
+
+        // Security flag to manage submission state tracking
+        let iframeSubmitted = false;
+
+        // 3. One-Click Silent Backend Transmission to Google Form
+        function triggerRSVP() {
+            const submitBtn = document.getElementById('rsvp-submit-btn');
+            submitBtn.innerText = "កំពុងរក្សាទុក...";
+            submitBtn.disabled = true;
+
+            const formActionURL = "https://docs.google.com/forms/d/e/1FAIpQLSf3ckDcNzgynfOnavE7YoC7j5KqCzqsmNMPhGmbiy-IXqkrEg/formResponse";
+            const teacherNameFieldID = "entry.660144526";
+            const attendanceFieldID = "entry.2019995727";
+
+            // Dynamically build form submission locked to the hidden window frame
+            const dynamicForm = document.createElement('form');
+            dynamicForm.action = formActionURL;
+            dynamicForm.method = 'POST';
+            dynamicForm.target = 'hidden_iframe';
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'hidden';
+            nameInput.name = teacherNameFieldID;
+            nameInput.value = detectedTeacherName;
+            dynamicForm.appendChild(nameInput);
+
+            const attendanceInput = document.createElement('input');
+            attendanceInput.type = 'hidden';
+            attendanceInput.name = attendanceFieldID;
+            attendanceInput.value = "ចូលរួម";
+            dynamicForm.appendChild(attendanceInput);
+
+            document.body.appendChild(dynamicForm);
+            iframeSubmitted = true;
+            dynamicForm.submit();
+            
+            // Clean up temporary DOM layout changes
+            document.body.removeChild(dynamicForm);
+        }
+
+        // 4. Custom UI action fired once the invisible background form finishes updating
+        function handleIframeSuccess() {
+            alert("សូមអរគុណសម្រាប់ការបញ្ជាក់ការចូលរួម! យើងខ្ញុំរីករាយនឹងរង់ចាំទទួលស្វាគមន៍។");
+            const submitBtn = document.getElementById('rsvp-submit-btn');
+            submitBtn.innerText = "បានរក្សាទុកជោគជ័យ";
+        }
+    </script>
+</body>
+</html>
